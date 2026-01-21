@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    min-height: max(884px, 100dvh);
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer utilities {
+  .topographic-pattern {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCz0M9kbt2nTlGHXw8LDnxLVVhpTAjEB5k6HJG7I_pnneTMrirzH2liZ2NiMk9SYcjE9DslKo5vfMZJK75ecVFTH5G2_YTkUUBRrnub7WnTAWuw0vurzf9FXn8Cj37OyARVkfgFmlaX6D91eNRSDaW2MMjtti8QsfnPwWfGDxgkVRFtPEoD7_kr3JjeiPyU-QAQZQsUH5FpOvfbo3j2QUmMeixpKlSMWLG9NOxca-skhUdUDobUxpz9J3gbttjnaByWyI-fq0FBXno);
+    background-size: cover;
+  }
+  
+  .glow-effect {
+    box-shadow: 0 0 40px 10px rgba(19, 127, 236, 0.2);
+  }
+  
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .topo-bg {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBd_jUrgLNONTuOsGXx7oPF_CrxoECgMI5-zBUAFgzRNyyR9I-Uazooh7Oax2WfUTCdttBE8cnaP-KicPYYxv_-pfeMEuHkwIFC1z7cvfzhgVkyfAZ_DiZo8Qsb7S-83bmYc1ur1wg8GP2qErEWcxuuZHQ_YbTvydccc9ke7Qf4JfNJtVN8b1SfLbrDecj9FJRDf9hTBA5oP-ZmVYkwBxTxkWr3Y-0JArexdkFb_fMvR2j3yL0XFLyUXq_8gDO6QIOnm4RZaCQasA8);
+    opacity: 0.15;
+  }
+  
+  .particle {
+    filter: blur(1px);
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--rot)); }
+  50% { transform: translateY(-10px) rotate(var(--rot)); }
+}
+
+.animate-float-1 { 
+  --rot: -12deg; 
+  animation: float 4s ease-in-out infinite; 
+}
+
+.animate-float-2 { 
+  --rot: 15deg; 
+  animation: float 5s ease-in-out infinite; 
+}
+
+.animate-float-3 { 
+  --rot: -5deg; 
+  animation: float 4.5s ease-in-out infinite; 
+}
