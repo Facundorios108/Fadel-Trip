@@ -5,14 +5,13 @@ const WelcomeScreen = () => {
   
   return (
     <div className="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto shadow-2xl topographic-pattern bg-background-dark">
-      <div className="flex items-center bg-transparent p-6 justify-between z-10">
+      <div className="flex items-center bg-transparent p-6 justify-center z-10">
         <div className="flex items-center gap-2">
           <div className="bg-primary rounded-lg p-1.5">
             <span className="material-symbols-outlined text-white text-[20px]">explore</span>
           </div>
           <span className="text-white font-extrabold tracking-tight text-xl uppercase">VoyageOS</span>
         </div>
-        <Link to="/onboarding" className="text-white/40 text-sm font-medium">Skip</Link>
       </div>
 
       <div className="flex-1 flex flex-col items-center justify-center px-6 relative">

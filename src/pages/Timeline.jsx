@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AddActivityModal from '../components/AddActivityModal';
+import CalendarModal from '../components/CalendarModal';
 import BottomNavigation from '../components/BottomNavigation';
 
 const Timeline = () => {
   const navigate = useNavigate();
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(false);
   const [viewMode, setViewMode] = useState('timeline');
 
   return (
@@ -23,7 +25,10 @@ const Timeline = () => {
             Day 1: Tokyo
           </h2>
           <div className="flex w-12 items-center justify-end">
-            <button className="flex items-center justify-center rounded-full h-12 w-12 bg-transparent text-slate-900 dark:text-white">
+            <button 
+              onClick={() => setShowCalendar(true)}
+              className="flex items-center justify-center rounded-full h-12 w-12 bg-transparent text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            >
               <span className="material-symbols-outlined">calendar_today</span>
             </button>
           </div>
@@ -43,11 +48,15 @@ const Timeline = () => {
                 value="timeline"
               />
             </label>
-            <label className="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-slate-700 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 text-sm font-semibold leading-normal">
+            <label 
+              className="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-slate-700 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 text-sm font-semibold leading-normal"
+              onClick={() => navigate('/map')}
+            >
               <span className="truncate">Map</span>
               <input 
                 checked={viewMode === 'map'}
-                onChange={() => setViewMode('map')}
+                onChange={() => {}}
+                readOnly
                 className="invisible w-0" 
                 name="view-toggle" 
                 type="radio" 
@@ -197,6 +206,9 @@ const Timeline = () => {
 
       {/* Add Activity Modal */}
       {showAddModal && <AddActivityModal onClose={() => setShowAddModal(false)} />}
+      
+      {/* Calendar Modal */}
+      {showCalendar && <CalendarModal onClose={() => setShowCalendar(false)} currentDate="Oct 12 - Oct 26, 2024" />}
     </div>
   );
 };
