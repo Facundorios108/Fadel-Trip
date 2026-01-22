@@ -1,10 +1,42 @@
 import { useNavigate } from 'react-router-dom';
+import { useRef } from 'react';
 
 const OnboardingScreen = () => {
   const navigate = useNavigate();
+  const fileInputRef = useRef(null);
+  
+  const handleFileSelect = (acceptedTypes) => {
+    // Abrir el selector de archivos con tipos específicos
+    if (fileInputRef.current) {
+      fileInputRef.current.accept = acceptedTypes;
+      fileInputRef.current.click();
+    }
+  };
+
+  const handleFileChange = (event) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      console.log('File selected:', file.name, file.type);
+      // Navegar a ProcessingScreen cuando se selecciona un archivo
+      navigate('/processing', { state: { fileName: file.name } });
+    }
+  };
+
+  const handleSkip = () => {
+    // Cuando se skipea, va directo al Dashboard vacío
+    navigate('/dashboard-empty');
+  };
   
   return (
     <div className="relative flex min-h-screen w-full flex-col bg-background-dark overflow-x-hidden topographic-pattern">
+      {/* Input de archivo oculto */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        className="hidden"
+        onChange={handleFileChange}
+      />
+      
       <div className="flex items-center p-4 pb-2 justify-between sticky top-0 z-50 bg-background-dark/80 backdrop-blur-md">
         <div onClick={() => navigate('/')} className="text-white flex size-12 shrink-0 items-center justify-center cursor-pointer">
           <span className="material-symbols-outlined">arrow_back_ios</span>
@@ -26,7 +58,7 @@ const OnboardingScreen = () => {
       </div>
 
       <div className="grid grid-cols-1 gap-4 p-6 pt-8">
-        <div onClick={() => navigate('/processing')} className="glass-card flex items-center gap-5 p-5 rounded-2xl cursor-pointer active:scale-[0.98] transition-all">
+        <div onClick={() => handleFileSelect('.pdf')} className="glass-card flex items-center gap-5 p-5 rounded-2xl cursor-pointer active:scale-[0.98] transition-all">
           <div className="flex size-14 items-center justify-center rounded-xl bg-primary/20 text-primary">
             <span className="material-symbols-outlined text-[32px]">picture_as_pdf</span>
           </div>
@@ -39,7 +71,7 @@ const OnboardingScreen = () => {
           </div>
         </div>
 
-        <div onClick={() => navigate('/processing')} className="glass-card flex items-center gap-5 p-5 rounded-2xl cursor-pointer active:scale-[0.98] transition-all">
+        <div onClick={() => handleFileSelect('.xlsx,.xls,.csv')} className="glass-card flex items-center gap-5 p-5 rounded-2xl cursor-pointer active:scale-[0.98] transition-all">
           <div className="flex size-14 items-center justify-center rounded-xl bg-green-500/20 text-green-400">
             <span className="material-symbols-outlined text-[32px]">table_chart</span>
           </div>
@@ -52,7 +84,7 @@ const OnboardingScreen = () => {
           </div>
         </div>
 
-        <div onClick={() => navigate('/processing')} className="glass-card flex items-center gap-5 p-5 rounded-2xl cursor-pointer active:scale-[0.98] transition-all">
+        <div onClick={() => handleFileSelect('.txt,.doc,.docx')} className="glass-card flex items-center gap-5 p-5 rounded-2xl cursor-pointer active:scale-[0.98] transition-all">
           <div className="flex size-14 items-center justify-center rounded-xl bg-orange-500/20 text-orange-400">
             <span className="material-symbols-outlined text-[32px]">content_paste</span>
           </div>
@@ -66,14 +98,8 @@ const OnboardingScreen = () => {
         </div>
       </div>
 
-      <div className="px-6 mt-4">
-        <div className="w-full h-32 rounded-2xl bg-cover bg-center overflow-hidden flex items-end p-4 border border-white/5 shadow-2xl shadow-primary/10" style={{backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuB90iU34JluZyZ3LUDOcmJs4OFzl2GrfHM5kOz02jmcSEO7y9rqC5CIbgDcDgBaqNvV1__Krqx-dXlZcdY6P7e_krJn55g8SX9rpkvaGSDfjUODkjHpeciBYQrqswTyYebwyGg-UiWF_dcLDpAuNSI0knlrspHCYDblfMQJ1FMKc0f5DHnw8IKkFvh4E622OkGAeJ-abuMb_5rU0peyTVOCfFY6bAhtlGD3SDU7tI5HnOSOSsSuTFYGGXBeb0-vTEwifnr9DRxPT4E')"}}>
-          <p className="text-xs font-medium text-white/60 tracking-wider uppercase">Voyage Intelligence Active</p>
-        </div>
-      </div>
-
       <div className="mt-auto pb-12 pt-8 px-6 text-center">
-        <button onClick={() => navigate('/processing')} className="text-primary text-base font-semibold hover:opacity-80 transition-opacity">
+        <button onClick={handleSkip} className="text-primary text-base font-semibold hover:opacity-80 transition-opacity">
           Skip for now, I'll add details later
         </button>
         <div className="h-1 w-32 bg-white/10 rounded-full mx-auto mt-8"></div>

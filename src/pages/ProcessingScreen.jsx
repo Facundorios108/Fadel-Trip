@@ -6,11 +6,11 @@ const ProcessingScreen = () => {
   
   useEffect(() => {
     const timer = setTimeout(() => {
-      // In a real app we might go to a dashboard here
-      console.log("Processing complete");
+      // Después del procesamiento, redirige al Dashboard con datos
+      navigate('/dashboard');
     }, 5000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [navigate]);
 
   return (
     <div className="bg-background-dark font-display text-white overflow-hidden h-screen flex flex-col relative">
