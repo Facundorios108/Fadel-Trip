@@ -1,14 +1,30 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTrips } from '../context/TripsContext';
 import AddActivityModal from '../components/AddActivityModal';
 import CalendarModal from '../components/CalendarModal';
 import BottomNavigation from '../components/BottomNavigation';
 
 const Timeline = () => {
   const navigate = useNavigate();
+  const { activeTrip } = useTrips();
   const [showAddModal, setShowAddModal] = useState(false);
   const [showCalendar, setShowCalendar] = useState(false);
   const [viewMode, setViewMode] = useState('timeline');
+
+  // If no active trip, redirect to empty dashboard
+  if (!activeTrip) {
+    navigate('/dashboard-empty');
+    return null;
+  }
+
+  // Get trip display name (handle multi-destination)
+  const tripName = activeTrip.destinations 
+    ? activeTrip.destinations.map(d => d.name).join(' → ')
+    : activeTrip.destination;
+
+  // Extract first destination for "Day 1" display
+  const firstDestination = activeTrip.destinations?.[0]?.name || activeTrip.destination?.split(',')[0] || 'Trip';
 
   return (
     <div className="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen">
@@ -22,7 +38,7 @@ const Timeline = () => {
             <span className="material-symbols-outlined">arrow_back</span>
           </div>
           <h2 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center font-header">
-            Day 1: Tokyo
+            Day 1: {firstDestination}
           </h2>
           <div className="flex w-12 items-center justify-end">
             <button 

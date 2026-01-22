@@ -74,10 +74,10 @@ const WelcomeScreen = () => {
 
       <div className="px-6 pb-6 pt-2 text-center">
         <h1 className="text-white tracking-tight text-[32px] font-extrabold leading-[1.1] pb-4">
-          Your Documents,<br/>Now Interactive
+          Plan Your Perfect<br/>Adventure
         </h1>
         <p className="text-white/60 text-lg font-normal leading-relaxed px-4">
-          Import your flight PDFs, hotel confirmations, or notes to build your perfect trip.
+          Your all-in-one travel planner. Import documents, create itineraries, or mix both - totally flexible.
         </p>
       </div>
 
